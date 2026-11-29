@@ -34,8 +34,8 @@ public class ApplianceFixture extends WaterFixture {
 
     // Water usage calculation
     @Override
-    public double calculateWaterUsage(double minute) {
-        return waterFlowRate * minute;
+    public double calculateWaterUsage(double cycle) {
+        return waterFlowRate * cycle;
     }
 
     // Whole number requirement for calculateWaterUsage method
@@ -43,5 +43,6 @@ public class ApplianceFixture extends WaterFixture {
     public boolean requiresWholeNumber() {
         return true;
     }
+    
     // ?
 }

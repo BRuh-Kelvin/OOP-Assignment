@@ -6,7 +6,7 @@ public class ApplianceFixture extends WaterFixture {
 
     // Constructor, WaterFixture object creation with name, water flow rate
     public ApplianceFixture(String givenName, double givenWFR) {
-        super(givenName,givenWFR); // Pass value to the constructor in WaterFixture
+        super(givenName, givenWFR); // Pass value to the constructor in WaterFixture
     }
 
     // Constructor, WaterFixture object creation with ("Unknown", 0.0)
@@ -17,7 +17,7 @@ public class ApplianceFixture extends WaterFixture {
     // Water usage calculation
     @Override
     public double calculateWaterUsage(double minute) {
-        return waterFlowRate * minute;
+        return getWaterUsageRate() * minute;
     }
 
     // Whole number requirement for calculateWaterUsage method

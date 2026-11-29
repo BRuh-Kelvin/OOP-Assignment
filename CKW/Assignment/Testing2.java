@@ -30,7 +30,7 @@ public class App {
             switch (option) {
                 case 1:
                     addFixtureProcess(household, fixtureArrayList, input);
-                break;
+                    break;
                 case 2:
                     // Record water usage
                     recordUsageProcess(household, fixtureArrayList, input);
