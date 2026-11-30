@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 
-public class App {
+public class Main {
     public static void main(String[] args)
     {
         Household household = new Household();
@@ -93,13 +93,13 @@ public class App {
 
                 case 2:
                     fixture = new ToiletFixture(name, usageRate);
-                    System.out.printf("Toilet Fixture named (%s) with a water usage rate of (%.2f) L/flush was created.\n " ,fixture.getName() ,fixture.getWaterUsageRate());
+                    System.out.printf("Toilet Fixture named (%s) with a water usage rate of (%.2f) L/flush was created.\n " ,fixture.getName() ,fixture.getWaterUsage());
                     household.addFixture(fixture);
                     break;
 
                 case 3:
                     fixture = new ApplianceFixture(name, usageRate);
-                    System.out.printf("Appliance Type Fixture named (%s) with a water usage rate of (%.2f) L/unit was created.\n " ,fixture.getName() ,fixture.getWaterUsageRate());
+                    System.out.printf("Appliance Type Fixture named (%s) with a water usage rate of (%.2f) L/unit was created.\n " ,fixture.getName() ,fixture.getWaterUsage());
                     household.addFixture(fixture);
                     break;
                 default:
