@@ -15,11 +15,12 @@ public class Main {
         outerloop: while (true) {
             System.out.println("Water Usage Tracker App");
             System.out.println("1. Add fixtures");
-            System.out.println("2. Record water usage");
-            System.out.println("3. View total consumption and estimated cost");
-            System.out.println("4. Show high-consumption fixtures and saving tips ");
-            System.out.println("5. Exit App");
-            System.out.print("(Option 1-5): ");
+            System.out.println("2. Remove fixture");
+            System.out.println("3. Record water usage");
+            System.out.println("4. View total consumption and estimated cost");
+            System.out.println("5. Show high-consumption fixtures and saving tips");
+            System.out.println("6. Exit App");
+            System.out.print("(Option 1-6): ");
 
             option = Integer.parseInt(input.nextLine());
             System.out.println("");
@@ -29,18 +30,21 @@ public class Main {
                     addFixtureProcess(household, fixtureArrayList, input);
                     break;
                 case 2:
+                    removeFixtureProcess(household, fixtureArrayList, input);
+                    break;
+                case 3:
                     // Record water usage
                     recordUsageProcess(household, fixtureArrayList, input);
                     break;
-                case 3:
+                case 4:
                     // View total consumption and estimated cost
                     household.waterUsageReport();
                     household.displayFixtures();
                     household.displayRecords();
-                case 4:
+                case 5:
                     // Show high-consumption fixtures and saving tips
                     break;
-                case 5:
+                case 6:
                     // Exit while loop
                     break outerloop;
                 default:
@@ -118,6 +122,44 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid input: " + e.getMessage());
         }
+    }
+
+    public static void removeFixtureProcess(Household household, ArrayList<WaterFixture> fixtureArrayList,
+            Scanner input) {
+        if (fixtureArrayList.isEmpty()) {
+            System.out.println("No fixture registered.");
+            return;
+        }
+
+        household.displayFixtures();
+        try {
+            System.out.print("Select fixture (1-" + fixtureArrayList.size() + ") (0 to exit): ");
+            int index = Integer.parseInt(input.nextLine());
+
+            if (index == 0) {
+                return;
+            }
+
+            if (index < 1 || index > fixtureArrayList.size()) {
+                throw new IllegalArgumentException(
+                        "Invalid input! Please enter a number from " + 1 + " to " + fixtureArrayList.size());
+            }
+
+            WaterFixture fixture = fixtureArrayList.get(index - 1);
+
+            for (int i = household.getRecordArrayList().size() - 1; i >= 0; i--) {
+                if (household.getRecordArrayList().get(i).getFixture() == fixture) {
+                    household.getRecordArrayList().remove(i);
+                }
+            }
+            household.getFixtureArrayList().remove(fixture);
+
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid input: " + e.getMessage());
+        }
+
     }
 
     public static void recordUsageProcess(Household household, ArrayList<WaterFixture> fixtureArrayList,
