@@ -29,15 +29,15 @@ public class Testing {
         household.recordUsage(fixture2, LocalDate.parse("2026-11-27"),  26);
 
         // household.displayFixtures();
-        // household.displayRecords();   
-        // household.waterUsageReport();   
+         household.displayRecords();   
+        household.waterUsageReport();   
         // System.out.printf("Individual fixture usage of Appliance 1: %.2f L \n", household.getWaterUsagePerFixture(fixture2));
 
 
         // Call this method to actually record using user input
         // recordUsageProcess(household, fixtureArrayList, input);
 
-        addFixtureProcess(household, fixtureArrayList, input);
+        //addFixtureProcess(household, fixtureArrayList, input);
 
         input.close();
     }
