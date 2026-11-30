@@ -31,7 +31,7 @@ public class WaterFixture {
 
     // Ensure valid names are entered
     public void setName(String enteredName) {
-        if (enteredName == null) {
+        if (enteredName == null || enteredName.isBlank()) {
             throw new IllegalArgumentException("Fixture name cannot be empty");
         } else {
             name = enteredName;
