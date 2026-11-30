@@ -1,27 +1,34 @@
 package TWH.Assignment;
 
-public class WaterFixture {
+public abstract class WaterFixture {
     // Variable in WaterFixture
     private String name;
+    private double waterUsage;
 
     // Constructor, WaterFixture object creation with name
-    public WaterFixture(String givenName) {
+    public WaterFixture(String givenName, double givenWaterUsage) {
         setName(givenName);
+        setWaterUsage(givenWaterUsage);
     }
 
     // Default Constructor, WaterFixture object creation with "Unknown"
     public WaterFixture() {
         name = "Unknown";
+        waterUsage = 0.0;
     }
 
     // Object's method of getting water usage
     public double getWaterUsage() {
-        return 0;
+        return waterUsage;
     }
 
     // Object's method of setting water usage
     public void setWaterUsage(double givenWaterUsage) {
-
+        if (givenWaterUsage <= 0) {
+            throw new IllegalArgumentException("Water usage cannot be negative or zero");
+        } else {
+            waterUsage = givenWaterUsage;
+        }
     }
 
     // Object's method of getting a name
@@ -40,16 +47,18 @@ public class WaterFixture {
 
     // Water usage calculation
     public double calculateWaterUsage(double amount) {
-        return 0;
+        return waterUsage * amount;
     };
 
     // Whole number requirement for calculateWaterUsage method
-    public boolean requiresWholeNumber() {
-        return true;
-    }
+    public abstract boolean requiresWholeNumber();
 
     // Saving tips
-    public void savingTips() {
+    public abstract void savingTips();
 
-    }
+    // Get the unit of water usage
+    public abstract String getUnit();
+
+    // Get the unit of amount
+    public abstract String getAmountLabel();
 }

@@ -190,7 +190,8 @@ public class WaterTrackerApp {
         while (true) {
             double amount = readPositiveDouble(input, "Enter " + amountWord(fixture) + ": ");
             try {
-                // Household checks: amount > 0, whole number for toilets/appliances, date in this month
+                // Household checks: amount > 0, whole number for toilets/appliances, date in
+                // this month
                 household.recordUsage(fixture, date, amount);
                 double litres = fixture.calculateWaterUsage(amount); // overridden method is called
                 printSuccess("Recorded " + String.format("%.2f", litres) + " L for "
@@ -324,13 +325,14 @@ public class WaterTrackerApp {
             }
         }
 
-        // Copy the list and sort it from highest to lowest usage (simple selection sort)
+        // Copy the list and sort it from highest to lowest usage (simple selection
+        // sort)
         ArrayList<WaterFixture> ranked = new ArrayList<WaterFixture>(fixtures);
         for (int i = 0; i < ranked.size() - 1; i++) {
             int maxIndex = i;
             for (int j = i + 1; j < ranked.size(); j++) {
-                if (household.getWaterUsagePerFixture(ranked.get(j))
-                        > household.getWaterUsagePerFixture(ranked.get(maxIndex))) {
+                if (household.getWaterUsagePerFixture(ranked.get(j)) > household
+                        .getWaterUsagePerFixture(ranked.get(maxIndex))) {
                     maxIndex = j;
                 }
             }
@@ -362,7 +364,7 @@ public class WaterTrackerApp {
     // ------------------------------------------------------------------
 
     public static void loadSampleData(Household household) {
-        String[] names = {"Master Shower", "Main Toilet", "Washing Machine"};
+        String[] names = { "Master Shower", "Main Toilet", "Washing Machine" };
         for (String n : names) {
             if (findFixtureByName(household, n) != null) {
                 printError("Sample data is already loaded.");
@@ -380,8 +382,8 @@ public class WaterTrackerApp {
         int today = LocalDate.now().getDayOfMonth();
         for (int day = 0; day < today; day++) {
             LocalDate date = firstDay.plusDays(day);
-            household.recordUsage(shower, date, 8);   // 8 minutes
-            household.recordUsage(toilet, date, 9);   // 9 flushes
+            household.recordUsage(shower, date, 8); // 8 minutes
+            household.recordUsage(toilet, date, 9); // 9 flushes
             if (day % 3 == 0) {
                 household.recordUsage(washer, date, 1); // 1 cycle every 3 days
             }
