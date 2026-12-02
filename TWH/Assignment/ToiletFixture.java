@@ -19,9 +19,8 @@ public class ToiletFixture extends WaterFixture {
 
     // Saving tips
     @Override
-    public void savingTips() {
-        System.out.println(
-                "Toilet fixture has exceeded the threshold. Flush only when necessary and dispose of tissues in the bin prevent clogging, which may require more flushes.");
+    public String savingTips() {
+        return "Flush only when necessary and dispose of tissues in the bin prevent clogging, which may require more flushes.";
     }
 
     // Get the unit of water usage

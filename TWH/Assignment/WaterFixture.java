@@ -54,7 +54,7 @@ public abstract class WaterFixture {
     public abstract boolean requiresWholeNumber();
 
     // Saving tips
-    public abstract void savingTips();
+    public abstract String savingTips();
 
     // Get the unit of water usage
     public abstract String getUnit();

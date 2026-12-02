@@ -137,21 +137,16 @@ public class Household {
             if (highest != null) {
                 System.out.printf("%-17s: %s (%.1f%%) \n", "Highest User", highest.getName(),
                         getWaterUsagePerFixture(highest) / total * 100);
-                System.out.println("Tip: " + getSavingTip(highest));
+                if (highest instanceof ShowerFixture) {
+                    double saved = highest.getWaterUsage() * 2 * 30;
+                    System.out.printf("Reducing shower time by 2 minutes could save about %,.0f L per month.\n", saved);
+                    System.out.println("Tip: " + highest.savingTips());
+                } else {
+                    System.out.println("Tip: " + highest.savingTips());
+                }
             }
         }
         System.out.println("");
-
-    }
-
-    // Simple saving tip for the highest-use fixture
-    public String getSavingTip(WaterFixture fixture) {
-        if (fixture instanceof ShowerFixture) {
-            // flow rate (L/min) x 2 minutes saved x 30 days
-            double saved = fixture.getWaterUsage() * 2 * 30;
-            return String.format("Reducing shower time by 2 minutes could save about %,.0f L per month.", saved);
-        }
-        return "Check " + fixture.getName() + " for leaks and use it only when needed.";
     }
 
     // Total litres used by the whole household across all records

@@ -19,9 +19,8 @@ public class ApplianceFixture extends WaterFixture {
 
     // Saving tips
     @Override
-    public void savingTips() {
-        System.out.println(
-                "Appliance fixture has exceeded the threshold. Avoid running applainces with small loads and select an eco-friendly setting.");
+    public String savingTips() {
+        return "Avoid running applainces with small loads and select an eco-friendly setting.";
     }
 
     // Get the unit of water usage
