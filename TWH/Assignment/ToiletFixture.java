@@ -20,7 +20,7 @@ public class ToiletFixture extends WaterFixture {
     // Saving tips
     @Override
     public String savingTips() {
-        return "Flush only when necessary and dispose of tissues in the bin prevent clogging, which may require more flushes.";
+        return "Flush only when necessary and dispose of tissues in the bin to prevent clogging, which then requires more flushes.";
     }
 
     // Get the unit of water usage

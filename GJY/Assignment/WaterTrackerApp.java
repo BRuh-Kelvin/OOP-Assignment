@@ -396,6 +396,7 @@ public class WaterTrackerApp {
     // ------------------------------------------------------------------
 
     // Remove a fixture and all of its usage records
+    // should not be here, should be a method in household
     public static void removeFixtureAndRecords(Household household, WaterFixture fixture) {
         ArrayList<WaterUsageRecord> records = household.getRecordArrayList();
         // Loop backwards so removing an item does not skip the next one
@@ -565,6 +566,7 @@ public class WaterTrackerApp {
         return "Appliance";
     }
 
+    // We can prb keep these, its relatively simple and saves code
     public static void printError(String message) {
         System.out.println(RED + message + RESET);
     }

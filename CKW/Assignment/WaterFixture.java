@@ -1,12 +1,12 @@
 package CKW.Assignment;
 
-public class WaterFixture {
+public abstract class WaterFixture {
     // Variable in WaterFixture
     private String name;
     private double waterUsageRate;
 
     // Constructor, WaterFixture object creation with name
-    public WaterFixture(String givenName,double givenWaterUsageRate) {
+    public WaterFixture(String givenName, double givenWaterUsageRate) {
         setName(givenName);
         setWaterUsageRate(givenWaterUsageRate);
     }
@@ -14,20 +14,21 @@ public class WaterFixture {
     // Default Constructor, WaterFixture object creation with "Unknown"
     public WaterFixture() {
         name = "Unknown";
-        waterUsageRate = 0;
+        waterUsageRate = 0.0;
     }
 
-    // Object's method of getting water usage
+    // Object's method of getting water usage rate
     public double getWaterUsageRate() {
         return waterUsageRate;
     }
 
-    // Object's method of setting water usage
+    // Object's method of setting water usage rate
     public void setWaterUsageRate(double givenWaterUsageRate) {
-        if (givenWaterUsageRate < 0) {
-            throw new IllegalArgumentException("Water usage cannot be negative");
-        } 
-        waterUsageRate = givenWaterUsageRate;
+        if (givenWaterUsageRate <= 0) {
+            throw new IllegalArgumentException("Water usage rate cannot be negative or zero");
+        } else {
+            waterUsageRate = givenWaterUsageRate;
+        }
     }
 
     // Object's method of getting a name
@@ -37,21 +38,27 @@ public class WaterFixture {
 
     // Ensure valid names are entered
     public void setName(String enteredName) {
-        if (enteredName == null) {
+        if (enteredName == null || enteredName.isBlank()) {
             throw new IllegalArgumentException("Fixture name cannot be empty");
         } else {
             name = enteredName;
         }
     }
 
-    // Water usage calculation (For ShowerFixture and ApplianceFixture)
+    // Water usage calculation
     public double calculateWaterUsage(double amount) {
-        return 0;
+        return waterUsageRate * amount;
     };
 
     // Whole number requirement for calculateWaterUsage method
-    public boolean requiresWholeNumber() {
-        return true;
-    }
-    // ?
+    public abstract boolean requiresWholeNumber();
+
+    // Saving tips
+    public abstract String savingTips();
+
+    // Get the unit of water usage
+    public abstract String getUnit();
+
+    // Get the unit of amount
+    public abstract String getAmountLabel();
 }
