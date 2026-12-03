@@ -343,6 +343,8 @@ public class Mainv3 {
         }
 
         // Selection sort based on usage
+
+        // should be in method of household
         ArrayList<WaterFixture> sortByUsage = new ArrayList<WaterFixture>(fixtureArrayList);
         for (int i = 0; i < sortByUsage.size() - 1; i++) {
             int maxIndex = i;
