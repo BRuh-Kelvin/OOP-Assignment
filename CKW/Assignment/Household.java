@@ -39,6 +39,17 @@ public class Household {
         return Collections.unmodifiableList(records);
     }
 
+        // Getters
+    // // Getter to return unmodifialble list of household water fixtures
+    // public List<WaterFixture> getFixtureArrayList() {
+    //     return Collections.unmodifiableList(fixtures);
+    // }
+
+    // // Getter to return unmodifialble list of household water usage records
+    // public List<WaterUsageRecord> getRecordArrayList() {
+    //     return Collections.unmodifiableList(records);
+    // }
+
     // Method to identify a fixture in the array list with name
     public WaterFixture findFixture(String name) {
     for (WaterFixture fixture : fixtures)

@@ -28,27 +28,6 @@ public class Household {
     public Household() {
     }
 
-    // Getter to return unmodifialble list of household water fixtures
-    public List<WaterFixture> getFixtureArrayList() {
-        return Collections.unmodifiableList(fixtures);
-    }
-
-    // Getter to return unmodifialble list of household water usage records
-    public List<WaterUsageRecord> getRecordArrayList() {
-        return Collections.unmodifiableList(records);
-    }
-
-    // Method to identify a fixture in the array list with name
-    public WaterFixture findFixture(String name) {
-    for (WaterFixture fixture : fixtures)
-        // If fixture of name currently exists, return the existing fixture object
-        if (fixture.getName().equalsIgnoreCase(name)) {
-            return fixture;
-        }
-    // If fixture of name currently does not exist, return the null value
-    return null;
-    }
-
     // Getter for fixture object from fixture ArrayList with index
     public WaterFixture getFixtureFromArrayList(int index){
         // Throw an exception if the input index is out of range from the fixture ArrayList
@@ -77,6 +56,17 @@ public class Household {
     // Getter for count of objects from fixture ArrayList
     public int getRecordCount() {
         return records.size();
+    }
+
+    // Method to identify a fixture in the array list with name
+    public WaterFixture findFixture(String name) {
+    for (WaterFixture fixture : fixtures)
+        // If fixture of name currently exists, return the existing fixture object
+        if (fixture.getName().equalsIgnoreCase(name)) {
+            return fixture;
+        }
+    // If fixture of name currently does not exist, return the null value
+    return null;
     }
 
     // Add fixture object to fixture arraylist
@@ -237,7 +227,6 @@ public class Household {
 
     // Total usage divided by the number of days of the current month
     public double getDailyAverage() {
-       
         return getTotalWaterUsage() / YearMonth.now().lengthOfMonth();
     }
 

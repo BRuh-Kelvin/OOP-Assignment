@@ -22,9 +22,9 @@ public class Mainv3 {
             System.out.println("Water Usage Tracker App");
             System.out.println("1. Add fixtures");
             System.out.println("2. Remove fixture");
-            System.out.println("3. Edit fixture");
+            System.out.println("3. Rename / Change usage rate of fixture");
             System.out.println("4. Record water usage");
-            System.out.println("5. View / edit / delete usage records");
+            System.out.println("5. Rename / Change amount of water records");
             System.out.println("6. View fixtures");
             System.out.println("7. View water usage records");
             System.out.println("8. View total consumption and estimated cost");
@@ -168,7 +168,7 @@ public class Mainv3 {
             int index = Integer.parseInt(input.nextLine());
 
             if (index == 0) {
-                System.out.println();
+                printSuccess("Returning to main menu......");
                 return;
             }
 
