@@ -13,7 +13,6 @@ public class Mainv3 {
     public static void main(String[] args) {
         Household household = new Household();
         Scanner input = new Scanner(System.in);
-        ArrayList<WaterFixture> fixtureArrayList = household.getFixtureArrayList();
         int option = 0;
 
         outerloop: while (true) {
