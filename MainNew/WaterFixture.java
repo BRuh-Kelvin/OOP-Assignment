@@ -32,18 +32,16 @@ public abstract class WaterFixture {
 
     // Object's method of setting a name
     public void setName(String enteredName) {
-       validateName(enteredName);
+        validateName(enteredName);
         name = enteredName;
-        }
     }
 
     // Validation method to check for valid names
     public void validateName(String enteredName) {
         if (enteredName == null || enteredName.isBlank()) {
             throw new IllegalArgumentException("Fixture name cannot be empty.");
-            }
+        }
     }
-
 
     // Water usage calculation
     public double calculateWaterUsage(double amount) {
