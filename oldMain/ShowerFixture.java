@@ -1,4 +1,4 @@
-package Main;
+package oldMain;
 
 public class ShowerFixture extends WaterFixture {
     // Variables in ShowerFixture

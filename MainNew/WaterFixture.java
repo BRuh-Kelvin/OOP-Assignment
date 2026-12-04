@@ -1,4 +1,4 @@
-package CKW.Assignment;
+package MainNew;
 
 public abstract class WaterFixture {
     // Variable in WaterFixture

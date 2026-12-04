@@ -1,4 +1,4 @@
-package CKW.Assignment;
+package MainNew;
 
 public class ApplianceFixture extends WaterFixture {
     // Constructor, WaterFixture object creation with name, water flow rate

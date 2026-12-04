@@ -1,4 +1,4 @@
-package CKW.Assignment;
+package MainNew;
 
 public class ToiletFixture extends WaterFixture {
     // Constructor, WaterFixture object creation with name, water usage each flush
