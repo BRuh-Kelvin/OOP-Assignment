@@ -5,7 +5,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Mainv3 {
+public class WaterTrackerApp {
     // ANSI colour codes so error messages are printed in red
     public static final String RED = "\u001B[31m";
     public static final String GREEN = "\u001B[32m";
