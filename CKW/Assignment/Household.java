@@ -190,21 +190,24 @@ public class Household {
         return Math.max(bill, minimum);
     }
 
-    // Estimated cost over all records
-    // what even is tree map, this is commented out because i think it's either too complex to be genuin or out of scope entirely
-    // public double getEstimatedCost() {
-    //     Map<YearMonth, Double> litresPerMonth = new TreeMap<YearMonth, Double>();
-    //     for (WaterUsageRecord record : records) {
-    //         YearMonth month = YearMonth.from(record.getDate());
-    //         litresPerMonth.merge(month, record.getLitres(), Double::sum);
-    //     }
+    //  Estimated cost over all records
+    //what even is tree map, this is commented out because i think it's either too complex to be genuin or out of scope entirely
+    public double getEstimatedCost() {
 
-    //     double totalCost = 0;
-    //     for (double litres : litresPerMonth.values()) {
-    //         totalCost += calculateMonthlyBill(litres);
-    //     }
-    //     return totalCost;
-    // }
+
+        
+        Map<YearMonth, Double> litresPerMonth = new TreeMap<YearMonth, Double>();
+        for (WaterUsageRecord record : records) {
+            YearMonth month = YearMonth.from(record.getDate());
+            litresPerMonth.merge(month, record.getLitres(), Double::sum);
+        }
+
+        double totalCost = 0;
+        for (double litres : litresPerMonth.values()) {
+            totalCost += calculateMonthlyBill(litres);
+        }
+        return totalCost;
+    }
 
     // Fixture with the highest total usage, null if there are no fixtures or no usage recorded
     // Classic linear search

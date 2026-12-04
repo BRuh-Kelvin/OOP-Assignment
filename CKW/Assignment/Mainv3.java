@@ -374,5 +374,14 @@ public class Mainv3 {
         System.out.println();
     }
 
+    // We can prb keep these, its relatively simple and saves code
+    public static void printError(String message) {
+        System.out.println(RED + message + RESET);
+    }
+
+    public static void printSuccess(String message) {
+        System.out.println(GREEN + message + RESET);
+    }
+
 }
 
