@@ -9,7 +9,9 @@ public class WaterUsageRecord {
     private double litres;
 
     // WaterUsageRecord Object Constructor
-    public WaterUsageRecord(WaterFixture fixture, LocalDate date, double litres) { // LocalDate Object String likE "2026-11-13" in "format (YYYY-MM-DD)"
+    public WaterUsageRecord(WaterFixture fixture, LocalDate date, double litres) { // LocalDate Object String like
+                                                                                   // "2026-11-13" in "format
+                                                                                   // (YYYY-MM-DD)"
         setFixture(fixture);
         setDate(date);
         setLitres(litres);
@@ -23,7 +25,7 @@ public class WaterUsageRecord {
     // Setter for Recorded Fixture
     public void setFixture(WaterFixture newFixture) {
         // Check if given fixture name is null, if yes throw exception
-        if (newFixture == null){
+        if (newFixture == null) {
             throw new IllegalArgumentException("Water fixture cannot be null.");
         }
         this.fixture = newFixture;
@@ -34,13 +36,13 @@ public class WaterUsageRecord {
         return date;
     }
 
-    // Setter for Record Date // how to ensure valid date or allow users to enter
+    // Setter for Record Date // Ensure valid date or allow users to enter
     // valid date
     public void setDate(LocalDate newDate) {
         // Check if given date is null, if yes throw exception
-        if (newDate == null){
+        if (newDate == null) {
             throw new IllegalArgumentException("Date cannot be null.");
-        } 
+        }
         this.date = newDate;
     }
 
@@ -51,10 +53,10 @@ public class WaterUsageRecord {
 
     // Setter for recorded litres of water used
     public void setLitres(double newLitres) {
-        // Check if given amount is null, if yes throw exception
-        if (newLitres < 0) {
+        // Check if given amount is positive number, if no throw exception
+        if (newLitres <= 0) {
             throw new IllegalArgumentException(
-                    "Litres of water used cannot be negative. Please try again with a valid amount of litres used (double)");
+                    "Litres of water used cannot be negative or zero. Please try again with a valid amount.");
         }
         this.litres = newLitres;
     }

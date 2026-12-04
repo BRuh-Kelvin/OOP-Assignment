@@ -5,7 +5,7 @@ public abstract class WaterFixture {
     private String name;
     private double waterUsageRate;
 
-    // Constructor, WaterFixture object creation with name
+    // Constructor, WaterFixture object creation with name and usage rate
     public WaterFixture(String givenName, double givenWaterUsageRate) {
         setName(givenName);
         setWaterUsageRate(givenWaterUsageRate);
@@ -45,7 +45,7 @@ public abstract class WaterFixture {
 
     // Validation method to check for valid usage amounts
     public void validateAmount(double amount) {
-        if (amount <= 0) { 
+        if (amount <= 0) {
             throw new IllegalArgumentException("Usage must be a positive number.");
         }
         if (requiresWholeNumber() && amount != Math.floor(amount)) {

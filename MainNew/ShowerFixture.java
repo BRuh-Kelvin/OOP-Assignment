@@ -11,6 +11,7 @@ public class ShowerFixture extends WaterFixture {
         super("Unknown", 0.0); // Pass value to the constructor in WaterFixture
     }
 
+    // Polymorphic Method Overriding
     // Whole number requirement for calculateWaterUsage method
     @Override
     public boolean requiresWholeNumber() {
@@ -20,26 +21,25 @@ public class ShowerFixture extends WaterFixture {
     // Saving tips
     @Override
     public String savingTips() {
-        return "Cut shower time by 2 minutes to save about " + (getWaterUsageRate() * 2 * 30) + " L per month. ";    
+        return "Cut shower time by 2 minutes to save about " + (getWaterUsageRate() * 2 * 30) + " L per month. ";
     }
 
-    @Override
     // Get the unit of water usage
+    @Override
     public String getUnit() {
         return "L/min";
     }
 
     // Get the unit of amount
-    @Override 
+    @Override
     public String getAmountLabel() {
         return "min";
     }
 
     // Get the water fixture subclass type of Shower
-    @Override 
-    public String getTypeName() { 
-        return "Shower"; 
+    @Override
+    public String getTypeName() {
+        return "Shower";
     }
-
 
 }

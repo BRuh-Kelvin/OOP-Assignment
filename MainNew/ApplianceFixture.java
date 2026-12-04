@@ -6,11 +6,12 @@ public class ApplianceFixture extends WaterFixture {
         super(givenName, givenWFR); // Pass value to the constructor in WaterFixture
     }
 
-    // Constructor, WaterFixture object creation with ("Unknown", 0.0)
+    // Default constructor, WaterFixture object creation with ("Unknown", 0.0)
     public ApplianceFixture() {
         super("Unknown", 0.0); // Pass value to the constructor in WaterFixture
     }
 
+    // Polymorphic Method Overriding
     // Whole number requirement for calculateWaterUsage method
     @Override
     public boolean requiresWholeNumber() {
@@ -24,21 +25,20 @@ public class ApplianceFixture extends WaterFixture {
     }
 
     // Get the unit of water usage
-    @Override 
+    @Override
     public String getUnit() {
         return "L/cycle";
     }
 
-    @Override 
     // Get the unit of amount
+    @Override
     public String getAmountLabel() {
         return "cycle";
     }
 
     // Get the water fixture subclass type of Appliance
-    @Override 
-    public String getTypeName() { 
-        return "Appliance"; 
+    @Override
+    public String getTypeName() {
+        return "Appliance";
     }
-
 }
