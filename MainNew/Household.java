@@ -1,10 +1,9 @@
 package MainNew;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 public class Household {
@@ -54,15 +53,30 @@ public class Household {
     public WaterFixture getFixtureFromArrayList(int index){
         // Throw an exception if the input index is out of range from the fixture ArrayList
         if (index < 0 || index > fixtures.size()){
-            throw new IllegalArgumentException("No fixture at that position.");
+            throw new IllegalArgumentException("Fixture number must be between 1 and " + fixtures.size() + ".");
         }
         // Returns the selected fixture object
         return fixtures.get(index);
     }
 
+    // Getter for WaterUsageRecord object from records ArrayList with index
+    public WaterUsageRecord getRecordFromArrayList(int index){
+        // Throw an exception if the input index is out of range from the fixture ArrayList
+        if (index < 0 || index > records.size()){
+            throw new IllegalArgumentException("Record number must be between 1 and " + fixtures.size() + ".");
+        }
+        // Returns the selected record object
+        return records.get(index);
+    }
+
     // Getter for count of objects from fixture ArrayList
     public int getFixtureCount() {
         return fixtures.size();
+    }
+
+    // Getter for count of objects from fixture ArrayList
+    public int getRecordCount() {
+        return records.size();
     }
 
     // Add fixture object to fixture arraylist
@@ -99,9 +113,10 @@ public class Household {
     }
 
     public void removeRecord(WaterUsageRecord record) { 
-        records.remove(record); List
+        records.remove(record);
     }
 
+    // Explain
     public ArrayList<WaterFixture> getFixturesRankedByUsage() {
         ArrayList<WaterFixture> ranked = new ArrayList<WaterFixture>(fixtures);
         for (int i = 0; i < ranked.size() - 1; i++) {
@@ -124,10 +139,6 @@ public class Household {
     // amount is based on each water fixture, if int prb need to truncate or handle
     // coversion
     public void recordUsage(WaterFixture fixture, LocalDate date, double amount) {
-        // Checks if the fixture uses whole integers, if yes, reject any non-whole number input
-        if (fixture.requiresWholeNumber() && amount != Math.floor(amount)) {
-            throw new IllegalArgumentException(fixture.getName() + " usage must be a whole number.");
-        }
         // Checks if the input date is in the same month, if not throw an exception
         if (date.getMonth() != LocalDate.now().getMonth() || date.getYear() != LocalDate.now().getYear()) {
             throw new IllegalArgumentException("Date must be in the current month and year.");
@@ -135,10 +146,9 @@ public class Household {
 
         WaterUsageRecord record = new WaterUsageRecord(fixture, date, fixture.calculateWaterUsage(amount));
         records.add(record);
-        // sort records based on date, dont know if we need this
-        //records.sort(Comparator.comparing(WaterUsageRecord::getDate));
 
-        // insertion sort by date
+
+        // insertion sort by date, need to explain
         for (int i = 0; i < records.size() - 1; i++) {
             for (int j = i + 1; j < records.size(); j++) {
                 WaterUsageRecord first = records.get(i);
@@ -153,21 +163,18 @@ public class Household {
     }
 
     public void displayRecords() {
-        System.out.println("=================================================");
-        System.out.println("============== Water Usage Records ==============");
-        System.out.println("=================================================");
+        System.out.println("No. | Date       | Fixture            | Usage (L)");
+        System.out.println("----+------------+--------------------+----------");
 
-        System.out.println("   Date    ||       Fixture      ||   Usage (L)   ");
         // Use for loop to iterate over each index in the recordList arraylist, where each index contains a WaterUsageRecord Object
-        for (WaterUsageRecord record : records) {
-            // Use ArrayList utilty method to obtain the WaterUsageRecord ObjecT
-            // WaterUsageRecord record = records.get(i);
+        for (int i = 0; i < records.size(); i++) {
+            WaterUsageRecord record = records.get(i);
+            // Use ArrayList utilty method to obtain the WaterUsageRecord Object
             // Use date getter of WaterUsageRecord Object
             // Use fixture object getter of WaterUsageRecord Object. then use name getter of fixture object
             // Use litres getter of WaterUsageRecord Object.
-            System.out.printf("%-10s || %-18s || %-10.2f \n", record.getDate(), record.getFixture().getName(),record.getLitres());
+            System.out.printf("%-3d | %-10s | %-18s | %-9.2f \n", i+1, record.getDate(), record.getFixture().getName(),record.getLitres());
         }
-        System.out.println("=================================================");
         System.out.println("");
     }
 
@@ -189,7 +196,7 @@ public class Household {
     // Create monthly summary
     public void waterUsageReport() {
 
-        System.out.println("===== Monthly Water Report =====");
+        System.out.printf("===== Monthly Water Report (%s)=====", LocalDate.now().getMonth());
         // Sums total volume for each fixture respectively 
         // Doesn't store the data calculated as Arraylist stores the fixtures and records and can be retrieved anytime
         for (WaterFixture fixture : fixtures) {
@@ -199,7 +206,7 @@ public class Household {
                     fixtureUsage += record.getLitres();
                 }
             }
-            System.out.printf("%-17s: %,7.1f L \n", fixture.getName(), fixtureUsage);
+            System.out.printf("%-17s: %,7.2f L \n", fixture.getName(), fixtureUsage);
         }
 
         System.out.println("-------------------------------");
@@ -207,8 +214,8 @@ public class Household {
             System.out.println("No usage recorded yet.");
         } else {
             double total = getTotalWaterUsage();
-            System.out.printf("%-17s: %,7.1f L \n", "Total", total);
-            System.out.printf("%-17s: %,7.1f L \n", "Daily Average", getDailyAverage());
+            System.out.printf("%-17s: %,7.2f L \n", "Total", total);
+            System.out.printf("%-17s: %,7.2f L \n", "Daily Average", getDailyAverage());
             System.out.printf("%-17s: RM %.2f \n", "Estimated Cost", getEstimatedCost());
             WaterFixture highest = getHighestUseFixture();
             if (highest != null) {
@@ -228,27 +235,10 @@ public class Household {
         return total;
     }
 
-    // Number of days covered by the records
-    // weird long here
-    public long getNumberOfDaysRecorded() {
-        if (records.isEmpty()) {
-            return 0;
-        }
-        // records are sorted by date in recordUsage(), so first = FirstRecord, last = LastRecord
-        LocalDate FirstRecord = records.get(0).getDate();
-        LocalDate LastRecord = records.get(records.size() - 1).getDate();
-
-        // haoyan didnt explain whats this
-        return ChronoUnit.DAYS.between(FirstRecord, LastRecord) + 1;
-    }
-
-    // Total usage divided by the number of days covered by the records (L/day)
+    // Total usage divided by the number of days of the current month
     public double getDailyAverage() {
-        long days = getNumberOfDaysRecorded();
-        if (days == 0) {
-            return 0;
-        }
-        return getTotalWaterUsage() / days;
+       
+        return getTotalWaterUsage() / YearMonth.now().lengthOfMonth();
     }
 
     // Bill for ONE month of usage using the tiered tariff. Input is in litres.
@@ -268,11 +258,6 @@ public class Household {
     // Estimated cost over all records
     // what even is tree map, this is commented out because i think it's either too complex to be genuin or out of scope entirely
     public double getEstimatedCost() {
-    //     Map<YearMonth, Double> litresPerMonth = new TreeMap<YearMonth, Double>();
-    //         YearMonth month = YearMonth.from(record.getDate());
-    //         litresPerMonth.merge(month, record.getLitres(), Double::sum);
-    //     }
-
         double totalLitres = 0;
         for (WaterUsageRecord record : records) {
                 totalLitres += record.getLitres();
@@ -306,7 +291,23 @@ public class Household {
         return fixtureUsage;
     }
 
-    public void checkUniqueName(String name, WaterFixture givenName){
-        
+    public void loadSampleData() {
+        WaterFixture shower = new ShowerFixture("Master Shower", 9.5);
+        WaterFixture toilet = new ToiletFixture("Main Toilet", 6);
+        WaterFixture washer = new ApplianceFixture("Washing Machine", 60);
+        fixtures.add(shower);
+        fixtures.add(toilet);
+        fixtures.add(washer);
+
+        LocalDate firstDay = LocalDate.now().withDayOfMonth(1);
+        int today = LocalDate.now().getDayOfMonth();
+        for (int day = 0; day < today; day++) {
+            LocalDate date = firstDay.plusDays(day);
+            recordUsage(shower, date, 8); // 8 minutes
+            recordUsage(toilet, date, 9); // 9 flushes
+            if (day % 3 == 0) {
+            recordUsage(washer, date, 1); // 1 cycle every 3 days
+            }
+        }
     }
 }

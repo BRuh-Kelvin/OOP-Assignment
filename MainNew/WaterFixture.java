@@ -33,7 +33,7 @@ public abstract class WaterFixture {
     // Object's method of setting a name
     public void setName(String enteredName) {
         validateName(enteredName);
-        name = enteredName;
+        name = enteredName.trim();
     }
 
     // Validation method to check for valid names
@@ -43,11 +43,23 @@ public abstract class WaterFixture {
         }
     }
 
+    // Validation method to check for valid usage amounts
+    public void validateAmount(double amount) {
+        if (amount <= 0) { 
+            throw new IllegalArgumentException("Usage must be a positive number.");
+        }
+        if (requiresWholeNumber() && amount != Math.floor(amount)) {
+            throw new IllegalArgumentException(name + " usage must be a whole number.");
+        }
+    }
+
     // Water usage calculation
     public double calculateWaterUsage(double amount) {
+        validateAmount(amount);
         return waterUsageRate * amount;
     };
 
+    // Override methods (Polymorphism)
     // Whole number requirement for calculateWaterUsage method
     public abstract boolean requiresWholeNumber();
 
