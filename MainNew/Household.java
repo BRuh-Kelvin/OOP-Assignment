@@ -99,16 +99,15 @@ public class Household {
     }
 
     public void removeRecord(WaterUsageRecord record) { 
-        records.remove(record); 
+        records.remove(record); List
     }
 
-    public List<WaterFixture> getFixturesRankedByUsage() {
+    public ArrayList<WaterFixture> getFixturesRankedByUsage() {
         ArrayList<WaterFixture> ranked = new ArrayList<WaterFixture>(fixtures);
         for (int i = 0; i < ranked.size() - 1; i++) {
             int maxIndex = i;
             for (int j = i + 1; j < ranked.size(); j++) {
-                if (household.getWaterUsagePerFixture(ranked.get(j)) > household
-                        .getWaterUsagePerFixture(ranked.get(maxIndex))) {
+                if (getWaterUsagePerFixture(ranked.get(j)) > getWaterUsagePerFixture(ranked.get(maxIndex))){
                     maxIndex = j;
                 }
             }
