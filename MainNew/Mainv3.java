@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
+
 public class Mainv3 {
     // ANSI colour codes so error messages are printed in red
     public static final String RED = "\u001B[31m";
@@ -33,7 +34,7 @@ public class Mainv3 {
                 option = Integer.parseInt(input.nextLine());
                 System.out.println("");
             } catch (IllegalArgumentException e) {
-                System.out.println(RED + "Invalid Input. Please enter a number." + RESET);
+                printError("Invalid Input. Please enter a number.");
                 System.out.println();
                 continue;
             }
@@ -107,48 +108,45 @@ public class Mainv3 {
             switch (inputFixture) {
                 case 1:
                     fixture = new ShowerFixture(name, usageRate);
-                    System.out.printf(
-                            GREEN + "Shower Fixture named (%s) with a water usage rate of (%.2f) L/minute was created."
-                                    + RESET,
-                            fixture.getName(), fixture.getWaterUsageRate());
+                    printSuccess(
+                            "Shower Fixture named (" + fixture.getName() + ") with a water usage rate of ("
+                                    + fixture.getWaterUsageRate() + ") L/minute was created.");
                     household.addFixture(fixture);
                     break;
 
                 case 2:
                     fixture = new ToiletFixture(name, usageRate);
-                    System.out.printf(
-                            GREEN + "Toilet Fixture named (%s) with a water usage rate of (%.2f) L/flush was created."
-                                    + RESET,
-                            fixture.getName(), fixture.getWaterUsageRate());
+                    printSuccess("Toilet Fixture named (" + fixture.getName() + ") with a water usage rate of ("
+                            + fixture.getWaterUsageRate() + ") L/flush was created.");
                     household.addFixture(fixture);
                     break;
 
                 case 3:
                     fixture = new ApplianceFixture(name, usageRate);
-                    System.out.printf(
-                            GREEN + "Appliance Type Fixture named (%s) with a water usage rate of (%.2f) L/cycle was created."
-                                    + RESET,
-                            fixture.getName(), fixture.getWaterUsageRate());
+                    printSuccess(
+                            "Appliance Type Fixture named (" + fixture.getName() + ") with a water usage rate of ("
+                                    + fixture.getWaterUsageRate() + ") L/cycle was created.");
                     household.addFixture(fixture);
                     break;
                 default:
-                    System.out.println(RED + "Invalid Option! Please try again." + RESET);
+                    printError("Invalid Option! Please try again.");
                     break;
             }
             System.out.println("");
             household.displayFixtures();
 
         } catch (NumberFormatException e) {
-            System.out.println(RED + "Please enter a valid number.\n" + RESET);
+            printError("Please enter a valid number.\n");
         } catch (IllegalArgumentException e) {
-            System.out.println(RED + "Invalid input: " + e.getMessage() + RESET);
+            printError("Invalid input: " + e.getMessage());
             System.out.println();
         }
     }
 
-    public static void removeFixtureProcess(Household household, ArrayList<WaterFixture> fixtureArrayList, Scanner input) {
+    public static void removeFixtureProcess(Household household, ArrayList<WaterFixture> fixtureArrayList,
+            Scanner input) {
         if (fixtureArrayList.isEmpty()) {
-            System.out.println(RED + "No fixture registered. Add one first." + RESET);
+            printError("No fixture registered. Add one first.");
             System.out.println();
             return;
         }
@@ -171,17 +169,17 @@ public class Mainv3 {
                 }
             }
             household.getFixtureArrayList().remove(fixture);
-            System.out.println(GREEN + "Fixture Removed." + RESET);
+            printSuccess("Fixture Removed.");
             System.out.println();
 
         } catch (NumberFormatException e) {
-            System.out.println(RED + "Please enter a valid number." + RESET);
+            printError("Please enter a valid number.");
             System.out.println();
         } catch (IllegalArgumentException e) {
-            System.out.println(RED + "Invalid input: " + e.getMessage() + RESET);
+            printError("Invalid input: " + e.getMessage());
             System.out.println();
         } catch (IndexOutOfBoundsException e) {
-            System.out.println(RED + "That selected fixture does not exist as a recorded fixture." + RESET);
+            printError("That selected fixture does not exist as a recorded fixture.");
             System.out.println();
         }
     }
@@ -189,7 +187,7 @@ public class Mainv3 {
     public static void editFixtureProcess(Household household, ArrayList<WaterFixture> fixtureArrayList,
             Scanner input) {
         if (fixtureArrayList.isEmpty()) {
-            System.out.println(RED + "No fixture registered. Add one first." + RESET);
+            printError("No fixture registered. Add one first.");
             System.out.println();
             return;
         }
@@ -228,26 +226,26 @@ public class Mainv3 {
                     }
                 }
                 fixture.setName(newName);
-                System.out.println(GREEN + "Fixture renamed to \"" + newName + "\"." + RESET);
+                printSuccess("Fixture renamed to \"" + newName + "\".");
                 System.out.println();
             } else {
                 System.out.print("Enter new water usage rate (" + fixture.getUnit() + "): ");
                 double newRate = Double.parseDouble(input.nextLine());
                 fixture.setWaterUsageRate(newRate);
-                System.out.println(GREEN + "Rate updated. New records will use " + newRate + " " + fixture.getUnit()
-                        + "." + RESET);
-                System.out.println(GREEN + "(Records that were already saved keep their old litres.)" + RESET);
+                printSuccess("Rate updated. New records will use " + newRate + " " + fixture.getUnit()
+                        + ".");
+                printSuccess("(Records that were already saved keep their old litres.)");
                 System.out.println();
             }
 
         } catch (NumberFormatException e) {
-            System.out.println(RED + "Please enter a valid number.\n" + RESET);
+            printError("Please enter a valid number.\n");
         } catch (IllegalArgumentException e) {
-            System.out.println(RED + "Invalid input: " + e.getMessage() + RESET);
+            printError("Invalid input: " + e.getMessage());
             System.out.println();
         } catch (IndexOutOfBoundsException e) {
-            System.out.println(RED +
-                    "That selected fixture does not exist as a recorded fixture.\n" + RESET);
+            printError(
+                    "That selected fixture does not exist as a recorded fixture.\n");
         }
     }
 
@@ -256,7 +254,7 @@ public class Mainv3 {
         // Display fixture list
 
         if (fixtureArrayList.isEmpty()) {
-            System.out.println(RED + "No fixture registered. Add one first." + RESET);
+            printError("No fixture registered. Add one first.");
             System.out.println();
             return;
         }
@@ -288,32 +286,30 @@ public class Mainv3 {
                 // using the selected water fixture object to calculate litres used
                 household.recordUsage(fixtureArrayList.get(fixtureIndex - 1), date, usage);
 
-                System.out.println(GREEN + "Record added.\n" + RESET);
+                printSuccess("Record added.\n");
                 break; // only reached if nothing above threw an exception
             }
             // Exception for invalid non-integer inputs when selecting fixture objects from
             // the fixture ArrayList
             catch (NumberFormatException e) {
-                System.out.println(RED + "Please enter an Integer to select the fixture.\n" + RESET);
+                printError("Please enter an Integer to select the fixture.\n");
             }
             // Exception for invalid input of usage date of type LocalDate (YYYY-MM-DD)
             catch (DateTimeParseException e) {
-                System.out.println(RED
-                        + "Invalid date format. Please follow the YYYY-MM-DD format closely with the dashes.\n"
-                        + RESET);
+                printError(
+                        "Invalid date format. Please follow the YYYY-MM-DD format closely with the dashes.\n");
             }
             // Exception for selection of fixture that is out of bounds or not in the
             // fixture ArrayList.
             catch (IndexOutOfBoundsException e) {
-                System.out.println(
-                        RED + "That selected fixture does not exist as a recorded fixture. Try adding it as a fixture first.\n"
-                                + RESET);
+                printError(
+                        "That selected fixture does not exist as a recorded fixture. Try adding it as a fixture first.\n");
             }
             // Exception for invalid input of negative litres, exception is thrown fro the
             // WaterUsageRecord setLitres method
             // Future exceptions for other errors
             catch (IllegalArgumentException e) {
-                System.out.println(RED + "Invalid input: " + e.getMessage() + RESET);
+                printError("Invalid input: " + e.getMessage());
                 System.out.println();
             }
         }
@@ -323,7 +319,7 @@ public class Mainv3 {
             Scanner input) {
         double threshold = 0;
         if (fixtureArrayList.isEmpty()) {
-            System.out.println(RED + "No fixtures registered. Add one first.\n" + RESET);
+            printError("No fixtures registered. Add one first.\n");
             return;
         }
 
@@ -336,9 +332,9 @@ public class Mainv3 {
             }
 
         } catch (NumberFormatException e) {
-            System.out.println(RED + "Please enter a valid number.\n" + RESET);
+            printError("Please enter a valid number.\n");
         } catch (IllegalArgumentException e) {
-            System.out.println(RED + "Invalid input: " + e.getMessage() + RESET);
+            printError("Invalid input: " + e.getMessage());
             System.out.println();
         }
 
@@ -384,4 +380,3 @@ public class Mainv3 {
     }
 
 }
-
