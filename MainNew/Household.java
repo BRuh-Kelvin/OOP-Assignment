@@ -107,8 +107,7 @@ public class Household {
         for (int i = 0; i < ranked.size() - 1; i++) {
             int maxIndex = i;
             for (int j = i + 1; j < ranked.size(); j++) {
-                if (household.getWaterUsagePerFixture(ranked.get(j)) > household
-                        .getWaterUsagePerFixture(ranked.get(maxIndex))) {
+                if (getWaterUsagePerFixture(ranked.get(j)) > getWaterUsagePerFixture(ranked.get(maxIndex))){
                     maxIndex = j;
                 }
             }
