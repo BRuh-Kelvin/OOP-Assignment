@@ -1,12 +1,11 @@
 package CKW.Assignment;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.List;
 
 public class Household {
     // Air Selangor domestic tariff (effective 1 Sept 2025), billed per cubic metre
@@ -30,31 +29,103 @@ public class Household {
     public Household() {
     }
 
-    // Getter for list of household water fixtures
-    public ArrayList<WaterFixture> getFixtureArrayList() {
-        return fixtures;
+    // Getter to return unmodifialble list of household water fixtures
+    public List<WaterFixture> getFixtureArrayList() {
+        return Collections.unmodifiableList(fixtures);
     }
 
-    // Getter for list of household water usage records
-    public ArrayList<WaterUsageRecord> getRecordArrayList() {
-        return records;
+    // Getter to return unmodifialble list of household water usage records
+    public List<WaterUsageRecord> getRecordArrayList() {
+        return Collections.unmodifiableList(records);
     }
 
-    // Add fixture object to arraylist
+    // Method to identify a fixture in the array list with name
+    public WaterFixture findFixture(String name) {
+    for (WaterFixture fixture : fixtures)
+        // If fixture of name currently exists, return the existing fixture object
+        if (fixture.getName().equalsIgnoreCase(name)) {
+            return fixture;
+        }
+    // If fixture of name currently does not exist, return the null value
+    return null;
+    }
+
+    // Getter for fixture object from fixture ArrayList with index
+    public WaterFixture getFixtureFromArrayList(int index){
+        // Throw an exception if the input index is out of range from the fixture ArrayList
+        if (index < 0 || index > fixtures.size()){
+            throw new IllegalArgumentException("No fixture at that position.");
+        }
+        // Returns the selected fixture object
+        return fixtures.get(index);
+    }
+
+    // Getter for count of objects from fixture ArrayList
+    public int getFixtureCount() {
+        return fixtures.size();
+    }
+
+    // Add fixture object to fixture arraylist
     public void addFixture(WaterFixture fixture) {
+        // Checks if there is already a fixture with the same name, if yes, throw exception
+        if (findFixture(fixture.getName()) != null){
+            throw new IllegalArgumentException("A fixture named " + fixture.getName() + " already exists.");
+        }
+        // if the fixture does not exist yet,  add the fixture to the ArrayList 
         fixtures.add(fixture);
     }
+
+    // Remove records of fixture object in record ArrayList then removes fixture object from fixture arraylist
+    public void removeFixtureAndRecords(WaterFixture fixture) {
+        for (WaterUsageRecord record : records){
+            if(fixture.getName() == record.getFixture().getName()){
+                records.remove(record);
+            }   
+        }
+        fixtures.remove(fixture);
+    }
+
+    public void renameFixture(WaterFixture fixture, String newName) {
+        fixture.validateName(newName);
+        // Checks if the selected fixture actually exists, and if the new name is the same as the old name ignoring Case 
+        if (findFixture(newName)!= null && findFixture(newName) == fixture){
+            throw new IllegalArgumentException("A fixture named \"" + newName + "\" already exists.");
+        }
+        fixture.setName(newName.trim());
+    }
+
+    public void updateRecordAmount(WaterUsageRecord record, double amount) {
+        record.setLitres(record.getFixture().calculateWaterUsage(amount));
+    }
+
+    public void removeRecord(WaterUsageRecord record) { 
+        records.remove(record); 
+    }
+
+    public List<WaterFixture> getFixturesRankedByUsage() {
+        ArrayList<WaterFixture> ranked = new ArrayList<WaterFixture>(fixtures);
+        for (int i = 0; i < ranked.size() - 1; i++) {
+            int maxIndex = i;
+            for (int j = i + 1; j < ranked.size(); j++) {
+                if (household.getWaterUsagePerFixture(ranked.get(j)) > household
+                        .getWaterUsagePerFixture(ranked.get(maxIndex))) {
+                    maxIndex = j;
+                }
+            }
+            WaterFixture temp = ranked.get(i);
+            ranked.set(i, ranked.get(maxIndex));
+            ranked.set(maxIndex, temp);
+        }
+    return ranked;
+}
+
+
 
     // Add WaterUsageRecord object to arraylist
     // amount is based on each water fixture, if int prb need to truncate or handle
     // coversion
     public void recordUsage(WaterFixture fixture, LocalDate date, double amount) {
-        // Rejects negative usage amounts
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Usage must be greater than zero.");
-        }
-        // Checks if the fixture uses whole integers, if yes, reject any non-whole
-        // number input
+        // Checks if the fixture uses whole integers, if yes, reject any non-whole number input
         if (fixture.requiresWholeNumber() && amount != Math.floor(amount)) {
             throw new IllegalArgumentException(fixture.getName() + " usage must be a whole number.");
         }
@@ -65,8 +136,21 @@ public class Household {
 
         WaterUsageRecord record = new WaterUsageRecord(fixture, date, fixture.calculateWaterUsage(amount));
         records.add(record);
-        // sort records based on date
-        records.sort(Comparator.comparing(WaterUsageRecord::getDate));
+        // sort records based on date, dont know if we need this
+        //records.sort(Comparator.comparing(WaterUsageRecord::getDate));
+
+        // insertion sort by date
+        for (int i = 0; i < records.size() - 1; i++) {
+            for (int j = i + 1; j < records.size(); j++) {
+                WaterUsageRecord first = records.get(i);
+                WaterUsageRecord second = records.get(j);
+
+                if (first.getDate().compareTo(second.getDate()) > 0) {
+                    records.set(i, second);
+                    records.set(j, first);
+                }
+            }
+        }
     }
 
     public void displayRecords() {
@@ -130,15 +214,7 @@ public class Household {
             WaterFixture highest = getHighestUseFixture();
             if (highest != null) {
                 System.out.printf("%-17s: %s (%.1f%%) \n", "Highest User", highest.getName(), getWaterUsagePerFixture(highest) / total * 100);
-
-                // Why instanceof here
-                if (highest instanceof ShowerFixture) {
-                    double saved = highest.getWaterUsage() * 2 * 30;
-                    System.out.printf("Reducing shower time by 2 minutes could save about %,.0f L per month.\n", saved);
-                    System.out.println("Tip: " + highest.savingTips());
-                } else {
-                    System.out.println("Tip: " + highest.savingTips());
-                }
+                System.out.println("Tip: " + highest.savingTips());
             }
         }
         System.out.println("");
@@ -190,23 +266,19 @@ public class Household {
         return Math.max(bill, minimum);
     }
 
-    //  Estimated cost over all records
-    //what even is tree map, this is commented out because i think it's either too complex to be genuin or out of scope entirely
+    // Estimated cost over all records
+    // what even is tree map, this is commented out because i think it's either too complex to be genuin or out of scope entirely
     public double getEstimatedCost() {
+    //     Map<YearMonth, Double> litresPerMonth = new TreeMap<YearMonth, Double>();
+    //         YearMonth month = YearMonth.from(record.getDate());
+    //         litresPerMonth.merge(month, record.getLitres(), Double::sum);
+    //     }
 
-
-        
-        Map<YearMonth, Double> litresPerMonth = new TreeMap<YearMonth, Double>();
+        double totalLitres = 0;
         for (WaterUsageRecord record : records) {
-            YearMonth month = YearMonth.from(record.getDate());
-            litresPerMonth.merge(month, record.getLitres(), Double::sum);
-        }
-
-        double totalCost = 0;
-        for (double litres : litresPerMonth.values()) {
-            totalCost += calculateMonthlyBill(litres);
-        }
-        return totalCost;
+                totalLitres += record.getLitres();
+            }
+            return calculateMonthlyBill(totalLitres);
     }
 
     // Fixture with the highest total usage, null if there are no fixtures or no usage recorded
@@ -233,5 +305,9 @@ public class Household {
             }
         }
         return fixtureUsage;
+    }
+
+    public void checkUniqueName(String name, WaterFixture givenName){
+        
     }
 }

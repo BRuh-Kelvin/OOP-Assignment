@@ -22,10 +22,10 @@ public class WaterUsageRecord {
 
     // Setter for Recorded Fixture
     public void setFixture(WaterFixture newFixture) {
-        // Exeception that should be caught in the main loop
-        // if (newFixture == null){
-        // throw new IllegalArgumentException("Water fixture cannot be null.");
-        // } Seemes like not needed
+        // Check if given fixture name is null, if yes throw exception
+        if (newFixture == null){
+            throw new IllegalArgumentException("Water fixture cannot be null.");
+        }
         this.fixture = newFixture;
     }
 
@@ -37,10 +37,10 @@ public class WaterUsageRecord {
     // Setter for Record Date // how to ensure valid date or allow users to enter
     // valid date
     public void setDate(LocalDate newDate) {
-        // Exeception that should be caught in the main loop
-        // if (newDate == null){
-        // throw new IllegalArgumentException("Date cannot be null.");
-        // } seems like not needed
+        // Check if given date is null, if yes throw exception
+        if (newDate == null){
+            throw new IllegalArgumentException("Date cannot be null.");
+        } 
         this.date = newDate;
     }
 
@@ -51,7 +51,7 @@ public class WaterUsageRecord {
 
     // Setter for recorded litres of water used
     public void setLitres(double newLitres) {
-        // Exeception that should be caught in the main loop
+        // Check if given amount is null, if yes throw exception
         if (newLitres < 0) {
             throw new IllegalArgumentException(
                     "Litres of water used cannot be negative. Please try again with a valid amount of litres used (double)");

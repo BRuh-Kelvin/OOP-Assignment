@@ -20,16 +20,25 @@ public class ApplianceFixture extends WaterFixture {
     // Saving tips
     @Override
     public String savingTips() {
-        return "Avoid running applainces with small loads and select an eco-friendly setting.";
+        return "Avoid running appliances with small loads and select an eco-friendly setting.";
     }
 
     // Get the unit of water usage
+    @Override 
     public String getUnit() {
         return "L/cycle";
     }
 
+    @Override 
     // Get the unit of amount
     public String getAmountLabel() {
         return "cycle";
     }
+
+    // Get the water fixture subclass type of Appliance
+    @Override 
+    public String getTypeName() { 
+        return "Appliance"; 
+    }
+
 }

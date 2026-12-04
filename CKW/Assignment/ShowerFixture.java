@@ -20,16 +20,26 @@ public class ShowerFixture extends WaterFixture {
     // Saving tips
     @Override
     public String savingTips() {
-        return "Reduce shower time to conserve water.";
+        return "Cut shower time by 2 minutes to save about " + (getWaterUsageRate() * 2 * 30) + " L per month. ";    
     }
 
+    @Override
     // Get the unit of water usage
     public String getUnit() {
         return "L/min";
     }
 
     // Get the unit of amount
+    @Override 
     public String getAmountLabel() {
         return "min";
     }
+
+    // Get the water fixture subclass type of Shower
+    @Override 
+    public String getTypeName() { 
+        return "Shower"; 
+    }
+
+
 }

@@ -11,12 +11,6 @@ public abstract class WaterFixture {
         setWaterUsageRate(givenWaterUsageRate);
     }
 
-    // Default Constructor, WaterFixture object creation with "Unknown"
-    public WaterFixture() {
-        name = "Unknown";
-        waterUsageRate = 0.0;
-    }
-
     // Object's method of getting water usage rate
     public double getWaterUsageRate() {
         return waterUsageRate;
@@ -36,14 +30,20 @@ public abstract class WaterFixture {
         return name;
     }
 
-    // Ensure valid names are entered
+    // Object's method of setting a name
     public void setName(String enteredName) {
-        if (enteredName == null || enteredName.isBlank()) {
-            throw new IllegalArgumentException("Fixture name cannot be empty");
-        } else {
-            name = enteredName;
+       validateName(enteredName);
+        name = enteredName;
         }
     }
+
+    // Validation method to check for valid names
+    public void validateName(String enteredName) {
+        if (enteredName == null || enteredName.isBlank()) {
+            throw new IllegalArgumentException("Fixture name cannot be empty.");
+            }
+    }
+
 
     // Water usage calculation
     public double calculateWaterUsage(double amount) {
@@ -61,4 +61,7 @@ public abstract class WaterFixture {
 
     // Get the unit of amount
     public abstract String getAmountLabel();
+
+    // Get the water fixture subclass type (i.e. Shower, Toilet, Appliance)
+    public abstract String getTypeName();
 }

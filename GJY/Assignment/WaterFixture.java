@@ -47,5 +47,6 @@ public class WaterFixture {
     public boolean requiresWholeNumber() {
         return true;
     }
-    // ?
+    
+    // Validations that can be used for not other 
 }
