@@ -1,7 +1,7 @@
 package MainNew;
 
 public abstract class WaterFixture {
-    // Variable in WaterFixture
+    // Attributes in WaterFixture
     private String name;
     private double waterUsageRate;
 
