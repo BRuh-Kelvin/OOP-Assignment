@@ -6,9 +6,9 @@ public class ApplianceFixture extends WaterFixture {
         super(givenName, givenWFR); // Pass value to the constructor in WaterFixture
     }
 
-    // Default constructor, WaterFixture object creation with ("Unknown", 0.0)
+    // Default constructor, WaterFixture object creation with ("Unknown", 1.0)
     public ApplianceFixture() {
-        super("Unknown", 0.0); // Pass value to the constructor in WaterFixture
+        super("Unknown", 1.0); // Pass value to the constructor in WaterFixture
     }
 
     // Polymorphic Method Overriding
@@ -17,7 +17,7 @@ public class ApplianceFixture extends WaterFixture {
     public double calculateWaterUsage(double cycles) {
         if (cycles != Math.floor(cycles)) {
             throw new IllegalArgumentException(getName() + " usage must be a whole number.");
-        }
+        }   
         return super.calculateWaterUsage(cycles);
     };
 

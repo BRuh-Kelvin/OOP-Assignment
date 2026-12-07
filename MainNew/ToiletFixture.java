@@ -6,9 +6,9 @@ public class ToiletFixture extends WaterFixture {
         super(givenName, givenWUEF); // Pass value to the constructor in WaterFixture
     }
 
-    // Default Constructor, WaterFixture object creation with ("Unknown", 0.0)
+    // Default Constructor, WaterFixture object creation with ("Unknown", 1.0)
     public ToiletFixture() {
-        super("Unknown", 0.0); // Pass value to the constructor in WaterFixture
+        super("Unknown", 1.0); // Pass value to the constructor in WaterFixture
     }
 
     // Polymorphic Method Overriding
