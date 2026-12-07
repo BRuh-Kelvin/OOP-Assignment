@@ -14,9 +14,12 @@ public class ApplianceFixture extends WaterFixture {
     // Polymorphic Method Overriding
     // Whole number requirement for calculateWaterUsage method
     @Override
-    public boolean requiresWholeNumber() {
-        return true;
-    }
+    public double calculateWaterUsage(double cycles) {
+        if (cycles != Math.floor(cycles)) {
+            throw new IllegalArgumentException(getName() + " usage must be a whole number.");
+        }
+        return super.calculateWaterUsage(cycles);
+    };
 
     // Saving tips
     @Override

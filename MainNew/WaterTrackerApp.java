@@ -294,7 +294,7 @@ public class WaterTrackerApp {
             // Exception for invalid non-integer inputs when selecting fixture objects from
             // the fixture ArrayList
             catch (NumberFormatException e) {
-                printError("Please enter an Integer to select the fixture.\n");
+                printError("Invalid input, please enter a number.\n");
             }
             // Exception for invalid input of usage date of type LocalDate (YYYY-MM-DD)
             catch (DateTimeParseException e) {

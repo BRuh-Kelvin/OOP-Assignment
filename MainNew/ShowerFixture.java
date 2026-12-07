@@ -12,11 +12,7 @@ public class ShowerFixture extends WaterFixture {
     }
 
     // Polymorphic Method Overriding
-    // Whole number requirement for calculateWaterUsage method
-    @Override
-    public boolean requiresWholeNumber() {
-        return false;
-    }
+    // Base class method used for calculating water usage, no override needed
 
     // Saving tips
     @Override
