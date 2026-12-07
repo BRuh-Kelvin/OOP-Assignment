@@ -23,7 +23,7 @@ public class WaterTrackerApp {
             System.out.println("2. Remove fixture");
             System.out.println("3. Rename / Change usage rate of fixture");
             System.out.println("4. Record water usage");
-            System.out.println("5. Delete / Change amount of water records");
+            System.out.println("5. Delete / Change amounts of water records");
             System.out.println("6. View fixtures");
             System.out.println("7. View water usage records");
             System.out.println("8. View total consumption and estimated cost");
