@@ -135,8 +135,6 @@ public class Household {
     }
 
     // Add WaterUsageRecord object to arraylist
-    // amount is based on each water fixture, if int prb need to truncate or handle
-    // coversion
     public void recordUsage(WaterFixture fixture, LocalDate date, double amount) {
         // Checks if the input date is in the same month, if not throw an exception
         if (date.getMonth() != LocalDate.now().getMonth() || date.getYear() != LocalDate.now().getYear()) {
@@ -183,7 +181,6 @@ public class Household {
         System.out.println("");
     }
 
-    // possible need to extract flow rate here as well
     public void displayFixtures() {
         System.out.println("");
         System.out.println("===== All Fixtures =====");
