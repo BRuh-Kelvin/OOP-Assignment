@@ -216,8 +216,7 @@ public class WaterTrackerApp {
             WaterFixture fixture = household.getFixtureFromArrayList(index - 1);
 
             System.out.println("1. Rename fixture");
-            System.out.println(
-                    "2. Change water usage rate (now " + fixture.getWaterUsageRate() + " " + fixture.getUnit() + ")");
+            System.out.println("2. Change water usage rate (now " + fixture.getWaterUsageRate() + " " + fixture.getUnit() + ")");
             System.out.print("Choose (1 - 2): ");
 
             // Prevent the user to enter out of the range
@@ -262,57 +261,48 @@ public class WaterTrackerApp {
         // Display fixture list
         household.displayFixtures();
 
-        while (true) {
-            // Use try... catch to handle errors so the program does not crash
-            try {
-                System.out.print("Select Fixture (0 to exit): ");
-                int fixtureIndex = Integer.parseInt(input.nextLine()); // use nextLine so that \n newlince charecter is
+        try {
+            System.out.print("Select Fixture (0 to exit): ");
+            int fixtureIndex = Integer.parseInt(input.nextLine()); // use nextLine so that \n newlince charecter is
                                                                        // consumed, then parse for int
 
-                if (fixtureIndex == 0) {
-                    printSuccess("Returning to main menu......\n");
-                    return;
-                }
-
-                WaterFixture selectedFixture = household.getFixtureFromArrayList(fixtureIndex - 1);
-
-                // Parse the user's input string into a LocalDate object
-                System.out.print("Enter usage date (YYYY-MM-DD): ");
-                LocalDate date = LocalDate.parse(input.nextLine());
-
-                // Get usage amount from user
-                System.out.printf("Enter usage (%s): ", selectedFixture.getAmountLabel());
-                double usage = Double.parseDouble(input.nextLine());
-
-                // Create record object for the selected water fixture object, with date, and
-                // using the selected water fixture object to calculate litres used
-                household.recordUsage(selectedFixture, date, usage);
-
-                printSuccess("Record added.\n");
-                break; // only reached if nothing above threw an exception
+            if (fixtureIndex == 0) {
+                printSuccess("Returning to main menu......\n");
+                return;
             }
-            // Exception for invalid non-integer inputs when selecting fixture objects from
-            // the fixture ArrayList
-            catch (NumberFormatException e) {
-                printError("Invalid input, please enter a number.\n");
-            }
-            // Exception for invalid input of usage date of type LocalDate (YYYY-MM-DD)
-            catch (DateTimeParseException e) {
-                printError(
-                        "Invalid date format. Please follow the YYYY-MM-DD format closely with the dashes.\n");
-            }
-            // Exception for selection of fixture that is out of bounds or not in the
-            // fixture ArrayList.
-            catch (IndexOutOfBoundsException e) {
-                printError(
-                        "That selected fixture does not exist as a recorded fixture. Try adding it as a fixture first.\n");
-            }
-            // Exception for invalid input of negative litres, exception is thrown fro the
-            // WaterUsageRecord setLitres method
-            // Future exceptions for other errors
-            catch (IllegalArgumentException e) {
-                printError("Invalid input: " + e.getMessage() + '\n');
-            }
+
+            WaterFixture selectedFixture = household.getFixtureFromArrayList(fixtureIndex - 1);
+
+            // Parse the user's input string into a LocalDate object
+            System.out.print("Enter usage date (YYYY-MM-DD): ");
+            LocalDate date = LocalDate.parse(input.nextLine());
+
+            // Get usage amount from user
+            System.out.printf("Enter usage (%s): ", selectedFixture.getAmountLabel());
+            double usage = Double.parseDouble(input.nextLine());
+
+            // Create record object for the selected water fixture object, with date, and
+            // using the selected water fixture object to calculate litres used
+            household.recordUsage(selectedFixture, date, usage);
+
+            printSuccess("Record added.\n");
+        }
+        // Exception for invalid non-integer inputs when selecting fixture objects from the fixture ArrayList
+        catch (NumberFormatException e) {
+            printError("Invalid input, please enter a number.\n");
+        }
+        // Exception for invalid input of usage date of type LocalDate (YYYY-MM-DD)
+        catch (DateTimeParseException e) {
+            printError("Invalid date format. Please follow the YYYY-MM-DD format closely with the dashes.\n");
+        }
+        // Exception for selection of fixture that is out of bounds or not in the fixture ArrayList.
+        catch (IndexOutOfBoundsException e) {
+            printError("That selected fixture does not exist as a recorded fixture. Try adding it as a fixture first.\n");
+        }
+        // Exception for invalid input of negative litres, exception is thrown from the WaterUsageRecord setLitres method
+        // Future exceptions for other errors
+        catch (IllegalArgumentException e) {
+            printError("Invalid input: " + e.getMessage() + '\n');
         }
     }
 
@@ -326,7 +316,7 @@ public class WaterTrackerApp {
         System.out.println("1. Edit the amount of a record");
         System.out.println("2. Delete a record");
         System.out.println("0. Back to main menu");
-        System.out.print("Please select (0-2): ");
+        System.out.print("Please select (0-2):   ");
 
         try {
             int choice = Integer.parseInt(input.nextLine());
