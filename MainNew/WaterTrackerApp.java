@@ -224,8 +224,7 @@ public class WaterTrackerApp {
                 WaterFixture fixture = household.getFixtureFromArrayList(index - 1);
 
                 System.out.println("1. Rename fixture");
-                System.out.println(
-                        "2. Change water usage rate (now " + fixture.getWaterUsageRate() + " " + fixture.getUnit() + ")");
+                System.out.println("2. Change water usage rate (now " + fixture.getWaterUsageRate() + " " + fixture.getUnit() + ")");
                 System.out.print("Choose (1 - 2): ");
 
                 // Prevent the user to enter out of the range

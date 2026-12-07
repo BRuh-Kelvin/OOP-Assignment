@@ -45,7 +45,7 @@ public abstract class WaterFixture {
 
     // Override methods (Polymorphism)
     public double calculateWaterUsage(double amount){
-        if (amount < 0) {
+        if (amount <= 0) {
             throw new IllegalArgumentException("Usage must be a positive and non-zero number.");
         }
         return waterUsageRate * amount;
