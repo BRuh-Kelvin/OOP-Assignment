@@ -260,10 +260,7 @@ public class Household {
     // what even is tree map, this is commented out because i think it's either too
     // complex to be genuin or out of scope entirely
     public double getEstimatedCost() {
-        double totalLitres = 0;
-        for (WaterUsageRecord record : records) {
-            totalLitres += record.getLitres();
-        }
+        double totalLitres = getTotalWaterUsage();
         return calculateMonthlyBill(totalLitres);
     }
 
