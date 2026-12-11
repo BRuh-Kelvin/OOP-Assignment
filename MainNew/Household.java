@@ -31,7 +31,7 @@ public class Household {
     public WaterFixture getFixtureFromArrayList(int index) {
         // Throw an exception if the input index is out of range from the fixture
         // ArrayList
-        if (index < 0 || index > fixtures.size()) {
+        if (index < 0 || index >= fixtures.size()) {
             throw new IllegalArgumentException("Fixture number must be between 1 and " + fixtures.size() + ".");
         }
         // Returns the selected fixture object
@@ -42,7 +42,7 @@ public class Household {
     public WaterUsageRecord getRecordFromArrayList(int index) {
         // Throw an exception if the input index is out of range from the fixture
         // ArrayList
-        if (index < 0 || index > records.size()) {
+        if (index < 0 || index >= records.size()) {
             throw new IllegalArgumentException("Record number must be between 1 and " + records.size() + ".");
         }
         // Returns the selected record object
@@ -81,12 +81,13 @@ public class Household {
         fixtures.add(fixture);
     }
 
-    // Remove records of fixture object in record ArrayList then removes fixture
+    // Remove records of fixture object in record ArrayList then removes fixture.
+    // Records are removed by iteratng the record list from the last index to avoid skipping records.
     // object from fixture arraylist
     public void removeFixtureAndRecords(WaterFixture fixture) {
-        for (WaterUsageRecord record : records) {
-            if (fixture.getName() == record.getFixture().getName()) {
-                records.remove(record);
+        for (int index = records.size() - 1; index >= 0; index--) {
+            if (records.get(index).getFixture() == fixture) {
+                records.remove(index);
             }
         }
         fixtures.remove(fixture);
@@ -289,26 +290,5 @@ public class Household {
             }
         }
         return fixtureUsage;
-    }
-
-    // Sample data for demonstration
-    public void loadSampleData() {
-        WaterFixture shower = new ShowerFixture("Master Shower", 9.5);
-        WaterFixture toilet = new ToiletFixture("Main Toilet", 6);
-        WaterFixture washer = new ApplianceFixture("Washing Machine", 60);
-        fixtures.add(shower);
-        fixtures.add(toilet);
-        fixtures.add(washer);
-
-        LocalDate firstDay = LocalDate.now().withDayOfMonth(1);
-        int today = LocalDate.now().getDayOfMonth();
-        for (int day = 0; day < today; day++) {
-            LocalDate date = firstDay.plusDays(day);
-            recordUsage(shower, date, 8); // 8 minutes
-            recordUsage(toilet, date, 9); // 9 flushes
-            if (day % 3 == 0) {
-                recordUsage(washer, date, 1); // 1 cycle every 3 days
-            }
-        }
     }
 }
