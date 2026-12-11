@@ -77,10 +77,6 @@ public class WaterTrackerApp {
                     // Show high-consumption fixtures and saving tips
                     showHighComsumptionFixtures(household, input);
                     break;
-                case 999:
-                    // only for testing
-                    household.loadSampleData();
-                    break;
                 case 10:
                     // Exit while loop
                     break outerloop;
