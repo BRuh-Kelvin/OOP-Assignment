@@ -77,10 +77,6 @@ public class WaterTrackerApp {
                     // Show high-consumption fixtures and saving tips
                     showHighComsumptionFixtures(household, input);
                     break;
-                case 999:
-                    // only for testing
-                    household.loadSampleData();
-                    break;
                 case 10:
                     // Exit while loop
                     break outerloop;
@@ -152,8 +148,9 @@ public class WaterTrackerApp {
                 }
 
                 household.addFixture(fixture);
-                printSuccess(fixture.getTypeName() + " fixture named (" + fixture.getName() + ") with a water usage rate of ("
-                                + fixture.getWaterUsageRate() + ") " + fixture.getUnit() + " was created.");
+                printSuccess(fixture.getTypeName() + " fixture named (" + fixture.getName()
+                        + ") with a water usage rate of ("
+                        + fixture.getWaterUsageRate() + ") " + fixture.getUnit() + " was created.");
                 household.displayFixtures();
                 return;
 
@@ -162,7 +159,7 @@ public class WaterTrackerApp {
             } catch (IllegalArgumentException e) {
                 printError("Invalid input: " + e.getMessage() + "\n");
             }
-        }   
+        }
     }
 
     public static void removeFixtureProcess(Household household, Scanner input) {
@@ -197,7 +194,7 @@ public class WaterTrackerApp {
                 System.out.println();
             }
         }
-           
+
     }
 
     public static void editFixtureProcess(Household household, Scanner input) {
@@ -210,7 +207,7 @@ public class WaterTrackerApp {
         // Display the existing fixtures
         household.displayFixtures();
 
-        while(true){
+        while (true) {
             try {
                 System.out.print("Select fixture (1-" + household.getFixtureCount() + ") (0 to exit): ");
                 int index = Integer.parseInt(input.nextLine());
@@ -224,7 +221,8 @@ public class WaterTrackerApp {
                 WaterFixture fixture = household.getFixtureFromArrayList(index - 1);
 
                 System.out.println("1. Rename fixture");
-                System.out.println("2. Change water usage rate (now " + fixture.getWaterUsageRate() + " " + fixture.getUnit() + ")");
+                System.out.println("2. Change water usage rate (now " + fixture.getWaterUsageRate() + " "
+                        + fixture.getUnit() + ")");
                 System.out.print("Choose (1 - 2): ");
 
                 // Prevent the user to enter out of the range
@@ -256,7 +254,7 @@ public class WaterTrackerApp {
             } catch (IndexOutOfBoundsException e) {
                 printError("That selected fixture does not exist as a recorded fixture.\n");
             }
-       }
+        }
     }
 
     public static void recordUsageProcess(Household household, Scanner input) {
