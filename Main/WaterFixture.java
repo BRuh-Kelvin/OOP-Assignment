@@ -1,4 +1,4 @@
-package MainNew;
+package Main;
 
 public abstract class WaterFixture {
     // Attributes in WaterFixture
