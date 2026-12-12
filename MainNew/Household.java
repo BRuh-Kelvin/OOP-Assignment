@@ -96,7 +96,7 @@ public class Household {
     // Rename the existing fixture
     public void renameFixture(WaterFixture fixture, String newName) {
         fixture.validateName(newName);
-        // Checks if the selected fixture actually exists, and if the new name is the same as the old name ignoring Case accept it.
+        // Checks if the selected fixture actually exists, and if the new name is not the same as the old name ignoring case.
         if (findFixture(newName) != null && findFixture(newName) != fixture) {
             throw new IllegalArgumentException("A fixture named \"" + newName + "\" already exists.");
         }
