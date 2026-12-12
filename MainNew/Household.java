@@ -267,7 +267,7 @@ public class Household {
 
     // Fixture with the highest total usage, null if there are no fixtures or no
     // usage recorded
-    // Classic linear search
+    // Uses inear search
     public WaterFixture getHighestUseFixture() {
         WaterFixture highest = null;
         double highestUsage = 0;
