@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="1b93f0af-2c52-4b59-ba2b-eaaf03eedef2" name="Changes" comment="Finalise Household">
+      <change beforePath="$PROJECT_DIR$/CHY/Assignment/Testing.java" beforeDir="false" afterPath="$PROJECT_DIR$/CHY/Assignment/Testing.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CKW/Assignment/Testing2.java" beforeDir="false" afterPath="$PROJECT_DIR$/CKW/Assignment/Testing2.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Main/TestingMain.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/TWH/Assignment/WaterFixture.java" beforeDir="false" afterPath="$PROJECT_DIR$/TWH/Assignment/WaterFixture.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;hychan07&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/BRuh-Kelvin/OOP-Assignment.git",
+    "accountId": "46a97776-6bbc-4030-b1cd-b1defbba3aed"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.1593200784149078" />
+      <entry key="MS500" value="1.6927809508559917" />
+      <entry key="S2" value="2.2246646258707647" />
+      <entry key="S5" value="3.6022390056062985" />
+      <entry key="S10" value="4.993882641387707" />
+      <entry key="S30" value="6.701089200114677" />
+      <entry key="S60" value="7.301046450262344" />
+      <entry key="M2" value="7.636908637666966" />
+      <entry key="M5" value="7.85132017503599" />
+      <entry key="M10" value="7.925070779372424" />
+      <entry key="M15" value="7.94991664034687" />
+      <entry key="M30" value="7.979761767046534" />
+      <entry key="H1" value="8.258208836879401" />
+      <entry key="H2" value="10.195367231977931" />
+      <entry key="H4" value="17.018118981986152" />
+      <entry key="D1" value="61.19174161962758" />
+      <entry key="W1" value="84.19884703840526" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="8.486437638161965E-307" />
+      <entry key="M2" value="1.3027846909359794E-153" />
+      <entry key="M5" value="1.0630797381473263E-61" />
+      <entry key="M10" value="4.611027535313615E-31" />
+      <entry key="M15" value="7.519837064632025E-21" />
+      <entry key="M30" value="1.226363427805339E-10" />
+      <entry key="H1" value="1.566118383795373E-5" />
+      <entry key="H2" value="0.005596638944314792" />
+      <entry key="H4" value="0.10579828859912546" />
+      <entry key="D1" value="1.2253818312857554" />
+      <entry key="W1" value="1.8648156954488129" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.1593200784149079" />
+      <entry key="MS500" value="0.6933194272451593" />
+      <entry key="S2" value="1.3601910116406053" />
+      <entry key="S5" value="3.0429371646285235" />
+      <entry key="S10" value="4.655099238015609" />
+      <entry key="S30" value="6.57143430579997" />
+      <entry key="S60" value="7.2338484077895275" />
+      <entry key="M2" value="7.602693369118935" />
+      <entry key="M5" value="7.837483022764115" />
+      <entry key="M10" value="7.918126761521541" />
+      <entry key="M15" value="7.945281619247494" />
+      <entry key="M30" value="7.977438053743485" />
+      <entry key="H1" value="8.256969114601027" />
+      <entry key="H2" value="10.200017641134826" />
+      <entry key="H4" value="17.123033506283996" />
+      <entry key="D1" value="62.41668048484345" />
+      <entry key="W1" value="86.06357993717687" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Mnbs21B4fRXgSTpl7lpcsCuQZM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/user/Documents/GitHub/CHY/Assignment&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\user\Documents\GitHub\CHY\Assignment" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1b93f0af-2c52-4b59-ba2b-eaaf03eedef2" name="Changes" comment="" />
+      <created>1795989546257</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795989546257</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Finalise Household" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finalise Household" />
+  </component>
+</project>
