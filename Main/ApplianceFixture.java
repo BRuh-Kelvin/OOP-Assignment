@@ -1,4 +1,4 @@
-package MainNew;
+package Main;
 
 public class ApplianceFixture extends WaterFixture {
     // Constructor, WaterFixture object creation with name, water flow rate
