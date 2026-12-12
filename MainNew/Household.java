@@ -19,7 +19,7 @@ public class Household {
 
     // Create array lists for WaterUsageRecord objects
     // format records[ WaterUsageRecord obj1(WaterFixture obj, LocalDate obj, double
-    // litres), Record2(WaterFixture obj, LocalDate obj, double litres) ]
+    // litres), Record(WaterFixture obj, LocalDate obj, double litres) ]
     // format WaterFixture obj( String givenName, double givenWFR from subclass)
     private ArrayList<WaterUsageRecord> records = new ArrayList<WaterUsageRecord>();
 
