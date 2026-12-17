@@ -385,7 +385,7 @@ public class WaterTrackerApp {
 
         while (true) {
             try {
-                System.out.print("Enter monthly limit per fixture in litres: ");
+                System.out.print("Enter monthly limit per fixture in litres: (Enter 0 to return)");
                 threshold = Double.parseDouble(input.nextLine());
                 if (threshold == 0) {
                     printSuccess("Returning to main menu......\n");
