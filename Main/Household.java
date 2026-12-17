@@ -100,7 +100,7 @@ public class Household {
         if (findFixture(newName) != null && findFixture(newName) != fixture) {
             throw new IllegalArgumentException("A fixture named \"" + newName + "\" already exists.");
         }
-        fixture.setName(newName);
+        fixture.setName(newName.trim());
     }
 
     // Update the exisiting record amount
@@ -258,8 +258,6 @@ public class Household {
     }
 
     // Estimated cost over all records
-    // what even is tree map, this is commented out because i think it's either too
-    // complex to be genuin or out of scope entirely
     public double getEstimatedCost() {
         double totalLitres = getTotalWaterUsage();
         return calculateMonthlyBill(totalLitres);
@@ -267,7 +265,7 @@ public class Household {
 
     // Fixture with the highest total usage, null if there are no fixtures or no
     // usage recorded
-    // Uses inear search
+    // Uses linear search
     public WaterFixture getHighestUseFixture() {
         WaterFixture highest = null;
         double highestUsage = 0;

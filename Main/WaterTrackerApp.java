@@ -243,7 +243,7 @@ public class WaterTrackerApp {
                     printSuccess("Rate updated. New records will use " + newRate + " " + fixture.getUnit() + ".");
                     printSuccess("(Records that were already saved keep their old litres.)");
                     System.out.println();
-                }
+                } 
                 return;
 
             } catch (NumberFormatException e) {
@@ -314,7 +314,7 @@ public class WaterTrackerApp {
                 printError(
                         "That selected fixture does not exist as a recorded fixture. Try adding it as a fixture first.\n");
             }
-            // Exception for invalid input of negative litres, exception is thrown fro the
+            // Exception for invalid input of negative litres, exception is thrown from the
             // WaterUsageRecord setLitres method
             // Future exceptions for other errors
             catch (IllegalArgumentException e) {
