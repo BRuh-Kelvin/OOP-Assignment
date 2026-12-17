@@ -53,7 +53,7 @@ public class WaterUsageRecord {
 
     // Setter for recorded litres of water used
     public void setLitres(double newLitres) {
-        // Check if given amount is positive number, if no throw exception
+        // Check if given amount is positive and non zero number, if no throw exception
         if (newLitres <= 0) {
             throw new IllegalArgumentException(
                     "Litres of water used cannot be negative or zero. Please try again with a valid amount.");
